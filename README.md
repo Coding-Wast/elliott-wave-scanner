@@ -171,6 +171,42 @@ and put it into `ELLIOTT_LLM_BASE_URL`. A key is only sent over https or to your
   number that is not in its input is discarded, so weaker models lose their text more often. False statements without a
   number are not caught, the tables are what counts.
 
+#### What the AI texts cost
+
+Only the texts use AI. Counts, signals, orders, paper portfolios and the daily run do not, so with
+`ELLIOTT_LLM_PROVIDER=off` the tool costs nothing to run.
+
+With the `claude` command line on a Claude subscription nothing is billed per call; the calls count against the usage
+limits of your plan. With an API key (`ANTHROPIC_API_KEY`) you pay per token. Set the model with
+`ELLIOTT_LLM_MODEL`, the default is `claude-haiku-5-5`.
+
+Estimated cost in US dollars with the Claude API:
+
+| Model (`ELLIOTT_LLM_MODEL`) | Market brief | Outlook with news | Comment on one asset | Per month* |
+|---|---|---|---|---|
+| `claude-haiku-5-5` (default) | 0.0002 | 0.04 | 0.002 | about 0.90 |
+| `claude-sonnet-5-5` | 0.004 | 0.22 | 0.03 | about 6 |
+| `claude-opus-5-5` | 0.009 | 0.41 | 0.06 | about 12 |
+| `claude-fable-5-2` | 0.018 | 0.79 | 0.13 | about 23 |
+
+\* 22 market briefs and 22 outlooks (one per stock market close, both run by `elliott market`) and 40 comments, which are
+written when you open an asset's page or ask the Telegram bot, at most once a week per asset.
+
+How these figures were made: one call of each kind was measured with Haiku 5.5 in December 2026, and the same token
+counts were priced for the other models. Larger models may think and write more, or less, so treat them as a rough guide.
+The outlook's news search is three web searches at 0.01 each plus their tokens. The comment call also loads your own
+Claude Code settings and plugins, so its size differs from computer to computer.
+
+| Price per million tokens | Input | Cache write (1 h) | Cache read | Output |
+|---|---|---|---|---|
+| Haiku 5.5 (prompts up to 100,000 tokens) | 0.10 | 0.20 | 0.01 | 0.50 |
+| Sonnet 5.5 | 2 | 4 | 0.10 | 10 |
+| Opus 5.5 | 4 | 8 | 0.20 | 20 |
+| Fable 5.2 | 8 | 16 | 0.20 | 40 |
+
+Prices change; the current ones are on [Anthropic's pricing page](https://platform.claude.com/docs/en/about-claude/pricing).
+With other providers (`openai`) their prices apply and there is no news search; a local model costs no fees.
+
 ### Scheduled runs
 
 - **Raspberry Pi or Linux server:** [docs/raspberry-pi.md](docs/raspberry-pi.md)
