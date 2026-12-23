@@ -3,6 +3,9 @@
 For a Raspberry Pi or a thin client, both under Linux. The scanner also runs on a single desktop computer: without the
 network settings in `.env` the dashboard binds to localhost only and asks for no password.
 
+**Not yet tested on real hardware.** The automated tests run these scripts' syntax check and the program on Linux x86, but
+this guide has not been followed from start to finish on a Raspberry Pi or a thin client. Please report what does not work.
+
 ## Before you start
 
 - **Never run two machines at once.** If the daily run or the bot run on both, every message arrives twice, and Telegram
