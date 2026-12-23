@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elliott Wave Scanner</title>
+  <script>
+    // Before the stylesheet so that the wrong colors do not flash while loading.
+    try {
+      const theme = localStorage.getItem("theme");
+      if (["light", "dark", "terminal"].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch { /* without storage, Automatic applies */ }
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">Elliott Wave Scanner</a>
+    <nav class="tabs" aria-label="Sections">
+      <a id="tab-outlook" href="#/">Outlook</a>
+      <a id="tab-scanner" href="#/scanner">Scanner</a>
+      <a id="tab-depot" href="#/portfolio">Portfolio</a>
+      <a id="tab-compare" href="#/compare">Compare</a>
+      <a id="tab-report" href="#/evaluation">Evaluation</a>
+    </nav>
+    <form id="search" role="search">
+      <input id="search-input" list="search-list" placeholder="Search an asset, e.g. SAP or BTC" aria-label="Search an asset" autocomplete="off">
+      <datalist id="search-list"></datalist>
+    </form>
+    <span id="status" class="muted" role="status"></span>
+    <select id="theme" aria-label="Appearance" title="Appearance">
+      <option value="">Automatic</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="terminal">Terminal</option>
+    </select>
+    <button id="refresh" type="button">Update prices</button>
+    <button id="daily" type="button" title="Starts the daily run with Telegram message, like the scheduled runs">Start daily run</button>
+    <button id="logout" type="button" hidden>Sign out</button>
+  </header>
+
+  <main id="view"></main>
+
+  <footer id="footnote" class="muted">Private hobby project, not financial advice. Signals may be wrong and backtests show no reliable edge. Use at your own risk.</footer>
+
+  <script src="/static/lightweight-charts.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

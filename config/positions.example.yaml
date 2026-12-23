@@ -1,0 +1,5 @@
+# Template: copy to config/positions.yaml and adjust. The real file stays local.
+# The symbol must be listed in config/universe.yaml.
+positions:
+  - {symbol: SAP.DE, entry: 180.50, quantity: 10}
+  - {symbol: BTC/USDT, entry: 62000, quantity: 0.05}

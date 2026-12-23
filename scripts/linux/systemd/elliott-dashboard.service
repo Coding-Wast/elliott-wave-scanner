@@ -1,0 +1,20 @@
+[Unit]
+Description=Elliott Wave Scanner dashboard and Telegram bot
+Wants=network-online.target
+After=network-online.target
+# restarts after a crash, but not forever: an error in .env should stay visible
+StartLimitIntervalSec=10min
+StartLimitBurst=5
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@
+Environment=PYTHONIOENCODING=utf-8
+# services do not see the login PATH, claude is often in ~/.local/bin
+Environment=PATH=@HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart="@ROOT@/.venv/bin/elliott" dashboard --bot --no-browser
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

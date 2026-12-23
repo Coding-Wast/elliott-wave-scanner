@@ -1,0 +1,12 @@
+[Unit]
+Description=Elliott Wave Scanner market brief
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@ROOT@
+Environment=PATH=@HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/sh "@ROOT@/scripts/linux/market.sh"
+TimeoutStartSec=30min

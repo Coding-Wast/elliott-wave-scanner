@@ -1,0 +1,543 @@
+groups:
+  indices:
+    section: Indices
+    source: yahoo
+    assets:
+    - symbol: ^GDAXI
+      name: DAX
+    - symbol: ^GSPC
+      name: S&P 500
+    - symbol: ^DJI
+      name: Dow Jones
+    - symbol: ^NDX
+      name: Nasdaq 100
+    - symbol: ^HSI
+      name: Hang Seng
+  sp100:
+    section: S&P 100 and Dow
+    source: yahoo
+    assets:
+    - symbol: AAPL
+      name: Apple Inc.
+    - symbol: ABBV
+      name: AbbVie
+    - symbol: ABT
+      name: Abbott Laboratories
+    - symbol: ACN
+      name: Accenture
+    - symbol: ADBE
+      name: Adobe Inc.
+    - symbol: AMAT
+      name: Applied Materials
+    - symbol: AMD
+      name: Advanced Micro Devices
+    - symbol: AMGN
+      name: Amgen
+    - symbol: AMT
+      name: American Tower
+    - symbol: AMZN
+      name: Amazon
+    - symbol: ANET
+      name: Arista Networks
+    - symbol: AVGO
+      name: Broadcom
+    - symbol: AXP
+      name: American Express
+    - symbol: BA
+      name: Boeing
+    - symbol: BAC
+      name: Bank of America
+    - symbol: BKNG
+      name: Booking Holdings
+    - symbol: BLK
+      name: BlackRock
+    - symbol: BMY
+      name: Bristol Myers Squibb
+    - symbol: BNY
+      name: BNY Mellon
+    - symbol: BRK-B
+      name: Berkshire Hathaway (Class B)
+    - symbol: C
+      name: Citigroup
+    - symbol: CAT
+      name: Caterpillar Inc.
+    - symbol: CMCSA
+      name: Comcast
+    - symbol: COF
+      name: Capital One
+    - symbol: COP
+      name: ConocoPhillips
+    - symbol: COST
+      name: Costco
+    - symbol: CRM
+      name: Salesforce
+    - symbol: CSCO
+      name: Cisco
+    - symbol: CVS
+      name: CVS Health
+    - symbol: CVX
+      name: Chevron Corporation
+    - symbol: DE
+      name: Deere & Company
+    - symbol: DELL
+      name: Dell Technologies
+    - symbol: DHR
+      name: Danaher Corporation
+    - symbol: DIS
+      name: Walt Disney Company (The)
+    - symbol: DUK
+      name: Duke Energy
+    - symbol: EMR
+      name: Emerson Electric
+    - symbol: FDX
+      name: FedEx
+    - symbol: GD
+      name: General Dynamics
+    - symbol: GE
+      name: GE Aerospace
+    - symbol: GEV
+      name: GE Vernova
+    - symbol: GILD
+      name: Gilead Sciences
+    - symbol: GM
+      name: General Motors
+    - symbol: GOOG
+      name: Alphabet Inc. (Class C)
+    - symbol: GOOGL
+      name: Alphabet Inc. (Class A)
+    - symbol: GS
+      name: Goldman Sachs
+    - symbol: HD
+      name: Home Depot
+    - symbol: IBM
+      name: IBM
+    - symbol: INTC
+      name: Intel
+    - symbol: INTU
+      name: Intuit
+    - symbol: ISRG
+      name: Intuitive Surgical
+    - symbol: JNJ
+      name: Johnson & Johnson
+    - symbol: JPM
+      name: JPMorgan Chase
+    - symbol: KO
+      name: Coca-Cola Company (The)
+    - symbol: LIN
+      name: Linde plc
+    - symbol: LLY
+      name: Eli Lilly and Company
+    - symbol: LMT
+      name: Lockheed Martin
+    - symbol: LOW
+      name: Lowe's
+    - symbol: LRCX
+      name: Lam Research
+    - symbol: MA
+      name: Mastercard
+    - symbol: MCD
+      name: McDonald's
+    - symbol: MDLZ
+      name: Mondelēz International
+    - symbol: MDT
+      name: Medtronic
+    - symbol: META
+      name: Meta Platforms
+    - symbol: MMM
+      name: 3M
+    - symbol: MO
+      name: Altria
+    - symbol: MRK
+      name: Merck & Co.
+    - symbol: MS
+      name: Morgan Stanley
+    - symbol: MSFT
+      name: Microsoft
+    - symbol: MU
+      name: Micron Technology
+    - symbol: NEE
+      name: NextEra Energy
+    - symbol: NFLX
+      name: Netflix, Inc.
+    - symbol: NOW
+      name: ServiceNow
+    - symbol: NVDA
+      name: Nvidia
+    - symbol: ORCL
+      name: Oracle Corporation
+    - symbol: PANW
+      name: Palo Alto Networks
+    - symbol: PEP
+      name: PepsiCo
+    - symbol: PFE
+      name: Pfizer
+    - symbol: PG
+      name: Procter & Gamble
+    - symbol: PLTR
+      name: Palantir Technologies
+    - symbol: PM
+      name: Philip Morris International
+    - symbol: QCOM
+      name: Qualcomm
+    - symbol: RTX
+      name: RTX Corporation
+    - symbol: SBUX
+      name: Starbucks
+    - symbol: SCHW
+      name: Charles Schwab Corporation
+    - symbol: SNDK
+      name: Sandisk
+    - symbol: SO
+      name: Southern Company
+    - symbol: T
+      name: AT&T
+    - symbol: TMO
+      name: Thermo Fisher Scientific
+    - symbol: TMUS
+      name: T-Mobile US
+    - symbol: TSLA
+      name: Tesla, Inc.
+    - symbol: TXN
+      name: Texas Instruments
+    - symbol: UBER
+      name: Uber
+    - symbol: UNH
+      name: UnitedHealth Group
+    - symbol: UNP
+      name: Union Pacific Corporation
+    - symbol: UPS
+      name: United Parcel Service
+    - symbol: USB
+      name: U.S. Bancorp
+    - symbol: V
+      name: Visa Inc.
+    - symbol: VZ
+      name: Verizon
+    - symbol: WFC
+      name: Wells Fargo
+    - symbol: WMT
+      name: Walmart
+    - symbol: XOM
+      name: ExxonMobil
+  dax:
+    section: DAX
+    source: yahoo
+    assets:
+    - symbol: ADS.DE
+      name: Adidas
+    - symbol: AIR.PA
+      name: Airbus
+    - symbol: ALV.DE
+      name: Allianz
+    - symbol: BAS.DE
+      name: BASF
+    - symbol: BAYN.DE
+      name: Bayer
+    - symbol: BEI.DE
+      name: Beiersdorf
+    - symbol: BMW.DE
+      name: BMW
+    - symbol: BNR.DE
+      name: Brenntag
+    - symbol: CBK.DE
+      name: Commerzbank
+    - symbol: CON.DE
+      name: Continental
+    - symbol: DTG.DE
+      name: Daimler Truck
+    - symbol: DBK.DE
+      name: Deutsche Bank
+    - symbol: DB1.DE
+      name: Deutsche Börse
+    - symbol: DHL.DE
+      name: Deutsche Post
+    - symbol: DTE.DE
+      name: Deutsche Telekom
+    - symbol: EOAN.DE
+      name: E.ON
+    - symbol: FRE.DE
+      name: Fresenius
+    - symbol: FME.DE
+      name: Fresenius Medical Care
+    - symbol: G1A.DE
+      name: GEA Group
+    - symbol: HNR1.DE
+      name: Hannover Re
+    - symbol: HEI.DE
+      name: Heidelberg Materials
+    - symbol: HEN3.DE
+      name: Henkel
+    - symbol: IFX.DE
+      name: Infineon Technologies
+    - symbol: MBG.DE
+      name: Mercedes-Benz Group
+    - symbol: MRK.DE
+      name: Merck
+    - symbol: MTX.DE
+      name: MTU Aero Engines
+    - symbol: MUV2.DE
+      name: Munich Re
+    - symbol: PAH3.DE
+      name: Porsche SE
+    - symbol: QIA.DE
+      name: Qiagen
+    - symbol: RHM.DE
+      name: Rheinmetall
+    - symbol: RWE.DE
+      name: RWE
+    - symbol: SAP.DE
+      name: SAP
+    - symbol: G24.DE
+      name: Scout24
+    - symbol: SIE.DE
+      name: Siemens
+    - symbol: ENR.DE
+      name: Siemens Energy
+    - symbol: SHL.DE
+      name: Siemens Healthineers
+    - symbol: SY1.DE
+      name: Symrise
+    - symbol: VOW3.DE
+      name: Volkswagen Group
+    - symbol: VNA.DE
+      name: Vonovia
+    - symbol: ZAL.DE
+      name: Zalando
+  hsi:
+    section: Hang Seng
+    source: yahoo
+    assets:
+    - symbol: 0005.HK
+      name: HSBC Holdings plc
+    - symbol: 0388.HK
+      name: HKEx Limited
+    - symbol: 0939.HK
+      name: China Construction Bank
+    - symbol: 1299.HK
+      name: AIA Group Limited
+    - symbol: 1398.HK
+      name: Industrial and Commercial Bank of China
+    - symbol: 2318.HK
+      name: Ping An Insurance
+    - symbol: 2388.HK
+      name: BOC Hong Kong (Holdings) Ltd
+    - symbol: 2628.HK
+      name: China Life
+    - symbol: 3968.HK
+      name: China Merchants Bank
+    - symbol: 3988.HK
+      name: Bank of China Ltd
+    - symbol: 0002.HK
+      name: CLP Holdings Limited
+    - symbol: 0003.HK
+      name: Hong Kong and China Gas Company Limited
+    - symbol: 0006.HK
+      name: Power Assets Holdings Limited
+    - symbol: 0836.HK
+      name: China Resources Power
+    - symbol: 1038.HK
+      name: Cheung Kong Infrastructure Holdings Limited
+    - symbol: 2688.HK
+      name: ENN Energy
+    - symbol: 0012.HK
+      name: Henderson Land Development Company Limited
+    - symbol: 0016.HK
+      name: Sun Hung Kai Properties Limited
+    - symbol: 0101.HK
+      name: Hang Lung Properties Limited
+    - symbol: 0688.HK
+      name: China Overseas Land & Investment Limited
+    - symbol: 0823.HK
+      name: Link REIT
+    - symbol: 0960.HK
+      name: Longfor Properties
+    - symbol: 1109.HK
+      name: China Resources Land Limited
+    - symbol: 1113.HK
+      name: CK Asset Holdings
+    - symbol: 1209.HK
+      name: China Resources Mixc Lifestyle
+    - symbol: 1997.HK
+      name: Wharf Real Estate Investment Company Limited
+    - symbol: 0001.HK
+      name: CK Hutchison Holdings Limited
+    - symbol: 0027.HK
+      name: Galaxy Entertainment Group Ltd.
+    - symbol: 0066.HK
+      name: MTR Corporation Ltd
+    - symbol: 0175.HK
+      name: Geely Auto
+    - symbol: 0241.HK
+      name: Alibaba Health
+    - symbol: 0267.HK
+      name: CITIC Limited
+    - symbol: 0285.HK
+      name: BYD Electronics
+    - symbol: 0288.HK
+      name: WH Group
+    - symbol: 0291.HK
+      name: China Resources Beer
+    - symbol: 0300.HK
+      name: Midea Group
+    - symbol: 0316.HK
+      name: Orient Overseas (International) Limited
+    - symbol: 0322.HK
+      name: Tingyi
+    - symbol: 0386.HK
+      name: Sinopec Corp
+    - symbol: 0669.HK
+      name: Techtronic Industries
+    - symbol: 0700.HK
+      name: Tencent Holdings Limited
+    - symbol: 0762.HK
+      name: China Unicom
+    - symbol: 0857.HK
+      name: PetroChina Company Limited
+    - symbol: 0868.HK
+      name: Xinyi Glass
+    - symbol: 0881.HK
+      name: Zhongsheng Group
+    - symbol: 0883.HK
+      name: CNOOC Limited
+    - symbol: 0941.HK
+      name: China Mobile Ltd
+    - symbol: 0968.HK
+      name: Xinyi Solar
+    - symbol: 0981.HK
+      name: Semiconductor Manufacturing International Corporation
+    - symbol: 0992.HK
+      name: Lenovo
+    - symbol: 1024.HK
+      name: Kuaishou
+    - symbol: 1044.HK
+      name: Hengan International Group Co. Ltd
+    - symbol: 1088.HK
+      name: China Shenhua Energy
+    - symbol: 1093.HK
+      name: CSPC Pharmaceutical Group
+    - symbol: 1099.HK
+      name: Sinopharm Group
+    - symbol: 1177.HK
+      name: Sino Biopharm
+    - symbol: 1211.HK
+      name: BYD Company
+    - symbol: 1378.HK
+      name: China Hongqiao Group
+    - symbol: 1810.HK
+      name: Xiaomi
+    - symbol: 1876.HK
+      name: Budweiser Brewing Company APAC
+    - symbol: 1928.HK
+      name: Sands China
+    - symbol: 1929.HK
+      name: Chow Tai Fook
+    - symbol: 2015.HK
+      name: Li Auto
+    - symbol: 2020.HK
+      name: Anta Sports
+    - symbol: 2057.HK
+      name: ZTO Express
+    - symbol: 2269.HK
+      name: WuXi Biologics
+    - symbol: 2313.HK
+      name: Shenzhou International
+    - symbol: 2319.HK
+      name: Mengniu Dairy
+    - symbol: 2331.HK
+      name: Li-Ning
+    - symbol: 2359.HK
+      name: WuXi AppTec
+    - symbol: 2382.HK
+      name: Sunny Optical
+    - symbol: 2618.HK
+      name: JD Logistics
+    - symbol: 2899.HK
+      name: Zijin Mining
+    - symbol: 3690.HK
+      name: Meituan
+    - symbol: 3692.HK
+      name: Hansoh Pharmaceutical Group
+    - symbol: 6618.HK
+      name: JD Health
+    - symbol: 6690.HK
+      name: Haier
+    - symbol: 6862.HK
+      name: Haidilao
+    - symbol: 9618.HK
+      name: JD.com
+    - symbol: 9633.HK
+      name: Nongfu Spring
+    - symbol: 9888.HK
+      name: Baidu
+    - symbol: 9961.HK
+      name: Trip.com Group
+    - symbol: 9988.HK
+      name: Alibaba Group
+    - symbol: 9992.HK
+      name: Pop Mart
+    - symbol: 9999.HK
+      name: NetEase
+  dow_extras:
+    section: S&P 100 and Dow
+    source: yahoo
+    assets:
+    - symbol: TRV
+      name: Travelers
+    - symbol: SHW
+      name: Sherwin-Williams
+  metals:
+    section: Precious metals
+    source: yahoo
+    assets:
+    - symbol: GLD
+      name: Gold (SPDR Gold Shares)
+    - symbol: SLV
+      name: Silver (iShares Silver Trust)
+    - symbol: PPLT
+      name: Platinum (abrdn Physical Platinum)
+    - symbol: PALL
+      name: Palladium (abrdn Physical Palladium)
+  crypto:
+    section: Crypto
+    source: binance
+    assets:
+    - symbol: BTC/USDT
+      name: Bitcoin
+    - symbol: ETH/USDT
+      name: Ethereum
+    - symbol: BNB/USDT
+      name: BNB
+    - symbol: XRP/USDT
+      name: XRP
+    - symbol: SOL/USDT
+      name: Solana
+    - symbol: TRX/USDT
+      name: TRON
+    - symbol: ZEC/USDT
+      name: Zcash
+    - symbol: HYPE/USDT
+      name: Hyperliquid
+    - symbol: DOGE/USDT
+      name: Dogecoin
+    - symbol: LINK/USDT
+      name: Chainlink
+    - symbol: ADA/USDT
+      name: Cardano
+    - symbol: XLM/USDT
+      name: Stellar
+    - symbol: BCH/USDT
+      name: Bitcoin Cash
+    - symbol: NEAR/USDT
+      name: NEAR Protocol
+    - symbol: UNI/USDT
+      name: Uniswap
+    - symbol: LTC/USDT
+      name: Litecoin
+    - symbol: AVAX/USDT
+      name: Avalanche
+    - symbol: SUI/USDT
+      name: Sui
+    - symbol: GRAM/USDT
+      name: Gram (prev. Toncoin)
+    - symbol: HBAR/USDT
+      name: Hedera

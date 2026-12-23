@@ -1,0 +1,14 @@
+[Unit]
+Description=Elliott Wave Scanner daily run
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@ROOT@
+Environment=PATH=@HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/sh "@ROOT@/scripts/linux/daily.sh"
+# At the start of a month the run also learns the weights, which takes over an hour on small machines
+TimeoutStartSec=4h
+Nice=10

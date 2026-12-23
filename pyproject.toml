@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elliott-wave-scanner"
+version = "0.1.0"
+description = "Daily Elliott wave scanner for stocks, indices and crypto"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "ccxt>=4.4",
+    "fastapi>=0.115",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.2,<4",
+    "pyyaml>=6.0",
+    "uvicorn>=0.30",
+    "yfinance>=0.2.50",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27", "pytest>=8.0"]
+
+[project.scripts]
+elliott = "elliott_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+elliott_scanner = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

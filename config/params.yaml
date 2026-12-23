@@ -1,0 +1,45 @@
+# The fixed reference. The learning loop does not change this file, its weights are stored as versions in the database.
+# On every change raise `version` above all learned versions:
+# every stored count remembers the version it was made with.
+version: 3
+
+min_bars: 250
+max_pivots: 24
+
+# Wave degrees: timeframe and ATR factor of the ZigZag pivots
+degrees:
+  - {timeframe: 1d, atr_factor: 3}
+  - {timeframe: 1d, atr_factor: 5}
+  - {timeframe: 1d, atr_factor: 8}
+  - {timeframe: 1w, atr_factor: 3}
+  - {timeframe: 1w, atr_factor: 5}
+
+# Finer pivots for the inner wave structure: factor applied to the ATR of the degree
+fine_factor: 0.4
+
+fib_tolerance: 0.25
+evidence_prior: 4.0
+
+weights:
+  retrace2: 2.0
+  wave3: 2.0
+  retrace4: 1.5
+  alternation: 1.0
+  wave5: 1.0
+  time: 1.0
+  origin: 2.0
+  retrace_trend: 2.0
+  b_depth: 1.0
+  c_ratio: 2.0
+  contraction: 1.0
+  structure: 2.0
+  diagonal_shape: 1.0
+
+ranking:
+  min_score: 60
+  min_reward_risk: 1.5
+  potential_cap: 1.0
+  # A running wave 3 offers no entry and lagged the rest of the list in every data set
+  excluded_stages: ["3"]
+  max_risk: 0.35
+  max_horizon_days: 1100
