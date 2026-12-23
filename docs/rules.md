@@ -103,6 +103,36 @@ The message reports assets whose price has newly entered a zone. An entry only c
 of the watchlist; an exit needs the minimum score. When a wave 5 ends, the target zone is at the same time the zone of the
 opposite direction. That is not a short signal: short zones lost money in the backtest.
 
+## Deep Zone
+
+A variant with deeper entry zones and its own trade handling (`zones.deep_zone`, `paper.deep_zone_plan`). It is this
+project's own interpretation and applies only to the "Deep Zone" list and paper portfolio; the watchlist, the entry zones
+and the Telegram messages do not use it. No edge is proven for it: it is not covered by the backtest.
+
+**Zones.** Only two stages differ from the table above, all others are the same.
+
+| Stage | Entry zone of the scanner | Deep Zone |
+|---|---|---|
+| Wave 4 running (impulse) | 23.6-50% of wave 3 | 38.2-61.8% of wave 3, not beyond the invalidation |
+| Correction, C running | C = 0.618-1 × A | 61.8-78.6% of the trend being corrected |
+
+**Orders.**
+
+| Rule | Value |
+|---|---|
+| Price before the zone | limit at the near edge (long: upper edge, short: lower edge) |
+| Price inside the zone | market order at the next open |
+| Price past the zone | no trade |
+| Stop | 1% beyond the far edge, never further than the invalidation of the count. If the invalidation is not beyond the zone, the stop of the scanner zone is the limit instead |
+| Target | the next target of the zone |
+| Partial sale | at +10% from the entry half is sold and the stop moves to the entry, long and short alike |
+| Limit order validity | 30 calendar days from the count |
+| Maximum duration | twice the horizon of the count, converted to trading days, at least 40 and at most 500 |
+| Size | 5% of the portfolio value per trade |
+
+Candidates are the primary scenarios of all assets, best score first. Assets already in the portfolio are skipped, and
+buying stops when the free cash runs out. An order is not created if target or stop would be on the wrong side of the entry.
+
 ## Ranking
 
 The watchlists only contain primary scenarios with bias long or short that meet the minimum score, minimum reward/risk,
