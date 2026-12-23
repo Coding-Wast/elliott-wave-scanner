@@ -2,7 +2,10 @@
 
 import io
 import json
+import shutil
+import subprocess
 import urllib.error
+from types import SimpleNamespace
 
 import pytest
 
@@ -107,3 +110,23 @@ def test_switched_off_texts_are_no_error(monkeypatch, tmp_path):
     assert outlook.run_outlook(store, [], {}) is None
     assert store.load_outlook() is None and market.ask_model({"vix": 18}) is None
     store.close()
+
+
+def test_every_claude_call_leaves_the_users_setup_out(monkeypatch):
+    commands = []
+
+    def run(command, **kwargs):
+        commands.append(command)
+        return SimpleNamespace(stdout=json.dumps({"result": '{"A": "Text."}', "usage": {}}))
+
+    monkeypatch.delenv("ELLIOTT_LLM_PROVIDER", raising=False)
+    monkeypatch.setattr(shutil, "which", lambda name: "claude")
+    monkeypatch.setattr(subprocess, "run", run)
+    comment.write({"A": {"pe": 1}})
+    market.ask_model({})
+    outlook.ask("prompt", "payload")
+
+    assert len(commands) == 3
+    for command in commands:  # no settings, hooks, MCP servers or skills of whoever runs it
+        assert command[command.index("--setting-sources") + 1] == ""
+        assert "--strict-mcp-config" in command and "--disable-slash-commands" in command

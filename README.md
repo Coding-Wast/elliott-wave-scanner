@@ -184,18 +184,18 @@ Estimated cost in US dollars with the Claude API:
 
 | Model (`ELLIOTT_LLM_MODEL`) | Market brief | Outlook with news | Comment on one asset | Per month* |
 |---|---|---|---|---|
-| `claude-haiku-5-5` (default) | 0.0002 | 0.04 | 0.002 | about 0.90 |
-| `claude-sonnet-5-5` | 0.004 | 0.22 | 0.03 | about 6 |
-| `claude-opus-5-5` | 0.009 | 0.41 | 0.06 | about 12 |
-| `claude-fable-5-2` | 0.018 | 0.79 | 0.13 | about 23 |
+| `claude-haiku-5-5` (default) | 0.0002 | 0.04 | 0.0005 | about 0.90 |
+| `claude-sonnet-5-5` | 0.004 | 0.22 | 0.01 | about 5 |
+| `claude-opus-5-5` | 0.009 | 0.41 | 0.02 | about 10 |
+| `claude-fable-5-2` | 0.018 | 0.79 | 0.04 | about 19 |
 
 \* 22 market briefs and 22 outlooks (one per stock market close, both run by `elliott market`) and 40 comments, which are
 written when you open an asset's page or ask the Telegram bot, at most once a week per asset.
 
 How these figures were made: one call of each kind was measured with Haiku 5.5 in December 2026, and the same token
 counts were priced for the other models. Larger models may think and write more, or less, so treat them as a rough guide.
-The outlook's news search is three web searches at 0.01 each plus their tokens. The comment call also loads your own
-Claude Code settings and plugins, so its size differs from computer to computer.
+The outlook's news search is three web searches at 0.01 each plus their tokens. All calls leave your own Claude Code
+settings, plugins and MCP servers out.
 
 | Price per million tokens | Input | Cache write (1 h) | Cache read | Output |
 |---|---|---|---|---|

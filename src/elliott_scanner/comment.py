@@ -57,7 +57,8 @@ def write(items: dict[str, dict]) -> dict[str, str]:
         return {}
     command = [
         claude, "-p", "--model", llm.model(MODEL), "--tools", "", "--output-format", "json",
-        "--no-session-persistence", "--system-prompt", SYSTEM_PROMPT,
+        "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
+        "--system-prompt", SYSTEM_PROMPT,
     ]
     try:
         done = subprocess.run(
