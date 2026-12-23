@@ -806,9 +806,26 @@ function startCard() {
   });
   return el("section", { class: "card" },
     el("h2", {}, "No paper portfolio yet"),
-    el("p", { class: "muted" }, "One click creates six portfolios with the same starting capital: yours, three in which the scanner trades by the Elliott count (watchlist, entry zones and Deep Zone) and two with simple rules without a count as a yardstick (trend following and relative strength). Then the order form, the portfolios and their history appear here. No real money. The scanner portfolios buy for the first time in the next daily run."),
+    el("p", { class: "muted" }, "One click creates six portfolios with the same starting capital: yours, three in which the scanner trades by the Elliott count (watchlist, entry zones and Deep Zone) and two with simple rules without a count as a yardstick (trend following and relative strength). Then the order form, the portfolios and their history appear here. No real money. After creating it, click “Start daily run” once: only then do the scanner portfolios place their first orders."),
     form,
     message,
+  );
+}
+
+// shown until the first position exists: an empty portfolio does not explain by itself what has to happen next
+function nextStepsCard(depots) {
+  if (depots.some((depot) => depot.positions.length || depot.closed.length)) return "";
+  const waiting = depots.some((depot) => depot.orders.length);
+  return el("section", { class: "card" },
+    el("h2", {}, waiting ? "Orders are waiting to be filled" : "Next step: start the daily run"),
+    el("ol", {},
+      el("li", {}, waiting
+        ? "Done: the daily run has placed the orders, you find them below."
+        : "Click “Start daily run” at the top. It places the first orders of the scanner and rule portfolios. This takes a few minutes; the first run of a month also learns the score weights and takes much longer. Reload the page to see the orders."),
+      el("li", {}, "An order is filled at the earliest with the next day's candle. Once that trading day has closed, click “Update prices” or run the daily run again. Weekends and holidays delay this."),
+      el("li", {}, "From then on the positions, their results and the curves appear here. Schedule the daily run so that it happens by itself, see the README."),
+    ),
+    el("p", { class: "muted" }, "Your own portfolio (“You”) only gets what you order yourself: use “New order” below or the “Copy” buttons in the Scanner tab."),
   );
 }
 
@@ -1099,6 +1116,7 @@ function renderDepot(data, symbol) {
   }
   view.replaceChildren(
     el("div", { class: "tiles" }, ...data.depots.map((depot) => tile(depot.return, `${depot.label}: ${depot.value}`))),
+    nextStepsCard(data.depots),
     el("section", { class: "card" },
       el("h2", {}, "History since the start"),
       el("p", { class: "muted" }, `Started on ${data.started} with ${data.capital} each. Portfolio value in euro at the last close, in percent of the starting capital. The scanner portfolios use ${data.size} of the portfolio value per position, stop and target come from the count.`),

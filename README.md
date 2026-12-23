@@ -75,6 +75,24 @@ elliott dashboard      # http://127.0.0.1:8000
 
 No configuration is needed for this. Data is stored in `data/`; `ELLIOTT_DATA_DIR` moves the folder.
 
+## Paper portfolio: how to get something to show
+
+A new portfolio is empty. It fills up in three steps, no real money involved:
+
+1. **Create it:** "Portfolio" tab, enter the starting capital, "Create paper portfolio".
+2. **Place the first orders:** click **"Start daily run"** at the top (or run `elliott daily`). Creating the portfolio
+   places no orders by itself. The run takes a few minutes; reload the page to see the waiting orders. The first run of a
+   month also re-learns the score weights and keeps running much longer, the orders are there before that.
+3. **Fill them:** an order is filled at the earliest with the candle of the day after it was placed. Once that trading day
+   has closed, click **"Update prices"** or run the daily run again. Weekends and holidays delay this. Then positions,
+   results and curves appear.
+
+Keep the daily run going so that the portfolios keep trading: `scripts/setup_windows.ps1` or
+[on a server](docs/raspberry-pi.md). Your own portfolio ("You") only gets what you order yourself, with the form in the
+Portfolio tab or the "Copy" buttons in the Scanner tab.
+
+Fundamentals and ratings are loaded bit by bit by the daily run; `elliott fundamentals` loads them at once.
+
 ## Usage
 
 ```bash
