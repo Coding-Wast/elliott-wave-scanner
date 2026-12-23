@@ -13,7 +13,7 @@ from datetime import UTC, datetime, timedelta
 
 import pandas as pd
 
-from . import fetch, report
+from . import fetch, llm, report
 from .config import Asset
 from .store import Store
 
@@ -106,16 +106,19 @@ def clean_text(text: str) -> str | None:
 
 def ask_model(facts: dict) -> str | None:
     """A single call without tools and project context. Deliberately no second attempt."""
+    payload = json.dumps(facts, ensure_ascii=False, separators=(",", ":"))
+    if llm.provider() != "claude":
+        answer = llm.chat(SYSTEM_PROMPT, payload, TIMEOUT_SECONDS)
+        return clean_text(answer) if answer else None
     claude = shutil.which("claude")
     if claude is None:
         log.warning("Market brief without model: claude not found")
         return None
     command = [
-        claude, "-p", "--model", MODEL, "--effort", "low", "--tools", "", "--output-format", "json",
+        claude, "-p", "--model", llm.model(MODEL), "--effort", "low", "--tools", "", "--output-format", "json",
         "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
         "--system-prompt", SYSTEM_PROMPT,
     ]
-    payload = json.dumps(facts, ensure_ascii=False, separators=(",", ":"))
     try:
         done = subprocess.run(
             command, input=payload, capture_output=True, encoding="utf-8",

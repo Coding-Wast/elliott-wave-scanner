@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-from . import market, report, scan, verdict
+from . import llm, market, report, scan, verdict
 from .config import Asset
 from .paper import TREND_BARS
 from .store import Store
@@ -202,12 +202,14 @@ def facts_text(facts: Facts) -> str:
 
 def ask(prompt: str, payload: str, tools: str = "") -> str | None:
     """A single call without project context. Deliberately no second attempt, the next day brings a new one."""
+    if llm.provider() != "claude":
+        return None if tools else llm.chat(prompt, payload, TIMEOUT_SECONDS)  # no web search elsewhere
     claude = shutil.which("claude")
     if claude is None:
         log.warning("Outlook without model: claude not found")
         return None
     command = [
-        claude, "-p", "--model", MODEL, "--effort", "low", "--tools", tools, "--output-format", "json",
+        claude, "-p", "--model", llm.model(MODEL), "--effort", "low", "--tools", tools, "--output-format", "json",
         "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands",
         "--system-prompt", prompt, *(["--allowedTools", tools] if tools else []),
     ]
@@ -281,7 +283,9 @@ def checked(text: str | None, payload: str) -> str | None:
 
 
 def write(facts: Facts, today: date) -> dict:
-    news = parse_news(ask(NEWS_PROMPT, f"Today is {today:%Y-%m-%d}.", "WebSearch"), today)
+    # only claude brings a web search, with other providers the text comes from the figures alone
+    search = llm.provider() == "claude"
+    news = parse_news(ask(NEWS_PROMPT, f"Today is {today:%Y-%m-%d}.", "WebSearch"), today) if search else []
     items = [f"{item['day']} {item['topic']}: {item['text']}" for item in news] or ["none"]
     payload = "\n".join([facts_text(facts), f"News of the last {NEWS_DAYS} days:", *items])
     return {"text": checked(ask(TEXT_PROMPT, payload), payload), "news": news}
@@ -289,6 +293,8 @@ def write(facts: Facts, today: date) -> dict:
 
 def run_outlook(store: Store, assets: list[Asset], params: dict, dry_run: bool = False) -> str | None:
     """Once per new stock market close. Returns the day, None without a new close. Raises RuntimeError without a usable text."""
+    if llm.provider() == "off":
+        return None
     day = market.latest_close(store)
     last = store.load_outlook()
     if day is None or (last and last["day"] == day and not dry_run):

@@ -1,4 +1,4 @@
-"""Short comment on the fundamentals via `claude -p`. If the call fails, the figures stand on their own."""
+"""Short comment on the fundamentals, written by a model (see llm.py). If the call fails, the figures stand on their own."""
 
 import json
 import logging
@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from datetime import date, timedelta
 
+from . import llm
 from .store import Store
 
 MODEL = "claude-haiku-5-5"
@@ -30,23 +31,37 @@ def facts(name: str, note: dict) -> dict:
 
 
 def parse(output: str, symbols: set[str]) -> dict[str, str]:
-    text = json.loads(output)["result"]
+    """The answer of `claude -p`: the text sits in its JSON envelope."""
+    return pick(json.loads(output)["result"], symbols)
+
+
+def pick(text: str, symbols: set[str]) -> dict[str, str]:
     comments = json.loads(text[text.index("{"):text.rindex("}") + 1])
     return {symbol: value.strip() for symbol, value in comments.items() if symbol in symbols and isinstance(value, str)}
 
 
 def write(items: dict[str, dict]) -> dict[str, str]:
     """One bundled call for all assets. Runs in the temp folder so that no project context comes along."""
+    if not items:
+        return {}
+    payload = json.dumps(items, ensure_ascii=False)
+    if llm.provider() != "claude":
+        answer = llm.chat(SYSTEM_PROMPT, payload, TIMEOUT_SECONDS)
+        try:
+            return pick(answer, set(items)) if answer else {}
+        except (ValueError, AttributeError) as error:
+            log.warning("Comment not created: %s", error)
+            return {}
     claude = shutil.which("claude")
-    if not items or claude is None:
+    if claude is None:
         return {}
     command = [
-        claude, "-p", "--model", MODEL, "--tools", "", "--output-format", "json",
+        claude, "-p", "--model", llm.model(MODEL), "--tools", "", "--output-format", "json",
         "--no-session-persistence", "--system-prompt", SYSTEM_PROMPT,
     ]
     try:
         done = subprocess.run(
-            command, input=json.dumps(items, ensure_ascii=False), capture_output=True, encoding="utf-8",
+            command, input=payload, capture_output=True, encoding="utf-8",
             timeout=TIMEOUT_SECONDS, cwd=tempfile.gettempdir(), check=True,
         )
         return parse(done.stdout, set(items))

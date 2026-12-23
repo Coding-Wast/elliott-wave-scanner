@@ -102,7 +102,9 @@ If installing a package fails, there is no ready-made build for your processor a
 
 Afterwards finish step 4 (password) and run `sudo systemctl restart elliott-dashboard`.
 
-## 7. Claude for comments and market brief (optional)
+## 7. AI texts: comments, market brief, outlook (optional)
+
+To use another provider than Claude, see [AI texts in the README](../README.md#ai-texts-optional). For Claude:
 
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash

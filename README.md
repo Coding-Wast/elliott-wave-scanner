@@ -3,7 +3,7 @@
 A daily scanner for stocks, indices and crypto based on Elliott wave theory. It counts waves by fixed rules, sends what is
 new by Telegram, and shows everything in a local web dashboard with charts and paper portfolios.
 
-All calculation is rule-based code. An LLM (optional) only writes short comments on fundamentals, the market brief and the
+All calculation is rule-based code. An LLM (optional; Claude or an OpenAI-compatible service) only writes short comments on fundamentals, the market brief and the
 outlook text.
 
 > **Private hobby project, not financial advice.** In its own backtest the wave count did **not** beat buying an equally
@@ -117,10 +117,41 @@ Copy `config/positions.example.yaml` to `config/positions.yaml` to get warnings 
 
 ### AI texts (optional)
 
-Comments, market brief and outlook text are written by [Claude Code](https://claude.com/claude-code) (`claude -p`, Haiku)
-if it is installed and signed in. Without it everything else works, the market brief is then a fixed line of figures. A text
-containing a number that is not in its input is discarded. False statements without a number are not caught, the tables are
-what counts.
+A model writes the comments on fundamentals, the market brief and the outlook text. Everything else works without it, the
+market brief is then a fixed line of figures. Choose the provider in `.env`:
+
+| `ELLIOTT_LLM_PROVIDER` | What is used | News in the outlook |
+|---|---|---|
+| `claude` (default) | [Claude Code](https://claude.com/claude-code) (`claude -p`, Haiku), if installed and signed in | yes, by web search |
+| `openai` | any service with an OpenAI-compatible `/chat/completions` interface | no |
+| `off` | no AI texts at all | no |
+
+**Claude:** nothing to set if Claude Code is signed in on this computer. On a server, run `claude setup-token` and set
+`CLAUDE_CODE_OAUTH_TOKEN`. `ELLIOTT_LLM_MODEL` picks another Claude model.
+
+**Another provider:** set the model, the address and the key. For example:
+
+```
+# OpenAI (the default address, so none is needed)
+ELLIOTT_LLM_PROVIDER=openai
+ELLIOTT_LLM_MODEL=name-of-a-model
+ELLIOTT_LLM_API_KEY=your-key
+
+# a local model with Ollama, no key
+ELLIOTT_LLM_PROVIDER=openai
+ELLIOTT_LLM_MODEL=name-of-a-pulled-model
+ELLIOTT_LLM_BASE_URL=http://localhost:11434/v1
+```
+
+For Mistral, OpenRouter, Google and others, take the address of their OpenAI-compatible interface from their documentation
+and put it into `ELLIOTT_LLM_BASE_URL`. A key is only sent over https or to your own computer.
+
+- **What is sent:** market figures and the fundamentals of single assets, no positions and no portfolio data. The provider's
+  terms and prices apply.
+- **No news with other providers:** the outlook text then rests on the figures alone.
+- **Quality:** the prompts were written for Claude Haiku and have not been tested with other models. A text containing a
+  number that is not in its input is discarded, so weaker models lose their text more often. False statements without a
+  number are not caught, the tables are what counts.
 
 ### Scheduled runs
 
