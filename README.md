@@ -55,25 +55,63 @@ No price data is included in this repository; it is downloaded to your computer 
 
 ## Install
 
-Needs Python 3.11 or newer.
+Needs Python 3.11 or newer and git.
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/Coding-Wast/elliott-wave-scanner.git
+cd elliott-wave-scanner
+powershell -ExecutionPolicy Bypass -File scripts\install_windows.ps1
+```
+
+The script creates the virtual environment, installs the program and puts the shortcut **"Elliott Wave Scanner"** on your
+desktop. `-ExecutionPolicy Bypass` lets this one script run and changes no setting of your computer. Add `-Schedule` to
+also run the daily run and the market brief automatically. If it picks no suitable Python, name one with
+`-Python C:\path\to\python.exe`.
+
+### Linux / macOS
 
 ```bash
 git clone https://github.com/Coding-Wast/elliott-wave-scanner.git
 cd elliott-wave-scanner
-python -m venv .venv
-# Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev]"
-pytest
+python3 -m venv .venv
+.venv/bin/pip install -e .
 ```
+
+There is no desktop shortcut here. For a server that runs by itself see [docs/raspberry-pi.md](docs/raspberry-pi.md).
 
 ## First start
 
+**Windows:** double-click the desktop shortcut. The dashboard opens in your browser at http://127.0.0.1:8000; click
+**"Update prices"** once to load the prices, which takes a while the first time. The minimised window is the running
+program, closing it stops the dashboard.
+
+**Linux / macOS:**
+
 ```bash
-elliott fetch          # load all prices, takes a while the first time
-elliott dashboard      # http://127.0.0.1:8000
+.venv/bin/elliott fetch        # load all prices, takes a while the first time
+.venv/bin/elliott dashboard    # http://127.0.0.1:8000
 ```
 
-No configuration is needed for this. Data is stored in `data/`; `ELLIOTT_DATA_DIR` moves the folder.
+No configuration is needed for this. Data is stored in `data/`; `ELLIOTT_DATA_DIR` moves the folder. If another program
+already uses port 8000, start with `elliott dashboard --port 8001`.
+
+## Running commands
+
+The `elliott` command lives in the project's virtual environment, so a new terminal does not know it. Go to the project
+folder first, then either name the path or activate the environment once per terminal window:
+
+| | Windows (PowerShell) | Linux / macOS |
+|---|---|---|
+| With the path, always works | `.\.venv\Scripts\elliott.exe status` | `.venv/bin/elliott status` |
+| Activate the environment | `.\.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| Then | `elliott status` | `elliott status` |
+
+If PowerShell says that running scripts is disabled, use the path. Or allow local scripts for your account with
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, which loosens a Windows security setting.
+
+To run the tests: `pip install -e ".[dev]"` in the activated environment, then `pytest`.
 
 ## Paper portfolio: how to get something to show
 
@@ -87,13 +125,15 @@ A new portfolio is empty. It fills up in three steps, no real money involved:
    has closed, click **"Update prices"** or run the daily run again. Weekends and holidays delay this. Then positions,
    results and curves appear.
 
-Keep the daily run going so that the portfolios keep trading: `scripts/setup_windows.ps1` or
+Keep the daily run going so that the portfolios keep trading: `scripts/install_windows.ps1 -Schedule` on Windows or
 [on a server](docs/raspberry-pi.md). Your own portfolio ("You") only gets what you order yourself, with the form in the
 Portfolio tab or the "Copy" buttons in the Scanner tab.
 
 Fundamentals and ratings are loaded bit by bit by the daily run; `elliott fundamentals` loads them at once.
 
 ## Usage
+
+Written for an activated environment, see [Running commands](#running-commands).
 
 ```bash
 elliott fetch --symbol SAP.DE          # one asset
@@ -210,7 +250,7 @@ With other providers (`openai`) their prices apply and there is no news search; 
 ### Scheduled runs
 
 - **Raspberry Pi or Linux server:** [docs/raspberry-pi.md](docs/raspberry-pi.md)
-- **Windows:** `scripts/setup_windows.ps1` creates a desktop shortcut and tasks at 08:00, 08:30 and 18:00.
+- **Windows:** `scripts/install_windows.ps1 -Schedule` creates tasks at 08:00, 08:30 and 18:00.
 
 ## Configuration
 

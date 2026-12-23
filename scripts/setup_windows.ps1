@@ -1,20 +1,9 @@
-# Sets up operation on Windows: desktop shortcut, daily run at 08:00 and 18:00, market brief at 08:30.
-# Running it again is harmless, everything is replaced.
+# Schedules the daily run at 08:00 and 18:00 and the market brief at 08:30. The desktop shortcut comes from
+# install_windows.ps1. Running it again is harmless, everything is replaced.
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $taskName = "Elliott Wave Scanner daily run"
-
-$desktop = [Environment]::GetFolderPath("Desktop")
-$shell = New-Object -ComObject WScript.Shell
-$link = $shell.CreateShortcut((Join-Path $desktop "Elliott Wave Scanner.lnk"))
-$link.TargetPath = Join-Path $root ".venv\Scripts\elliott.exe"
-$link.Arguments = "dashboard --bot"
-$link.WorkingDirectory = $root
-$link.WindowStyle = 7  # minimized, the window keeps the server running
-$link.Description = "Start dashboard and Telegram bot"
-$link.IconLocation = "$env:SystemRoot\System32\imageres.dll,144"
-$link.Save()
 
 # conhost --headless lets the run work without a visible window.
 $action = New-ScheduledTaskAction -Execute "conhost.exe" -Argument "--headless `"$root\scripts\daily.cmd`"" -WorkingDirectory $root
